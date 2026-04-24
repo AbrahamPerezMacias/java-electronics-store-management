@@ -1,0 +1,177 @@
+package electronicos;
+
+public class Electronico {
+    protected String marca;
+    protected String numSerie;
+    protected double precio;
+
+    // Constructor principal
+    public Electronico(String marca, String numSerie, double precio) {
+        this.marca = marca;
+        this.numSerie = numSerie;
+        this.precio = precio;
+    }
+
+    // Getters y Setters
+    public String getMarca() { return this.marca; }
+    public void setMarca(String marca) { this.marca = marca; }
+
+    public String getNumSerie() { return this.numSerie; }
+    public void setNumSerie(String numSerie) { this.numSerie = numSerie; }
+
+    public double getPrecio() { return this.precio; }
+    public void setPrecio(double precio) { this.precio = precio; }
+}
+
+package electronicos;
+
+public class Radio extends Electronico {
+    private String banda;
+    private float frecuencia;
+
+    // Constructor principal (recibe todos los parámetros)
+    public Radio(String marca, String numSerie, double precio, String banda, float frecuencia) {
+        super(marca, numSerie, precio);
+        this.banda = banda;
+        this.frecuencia = frecuencia;
+    }
+
+    // Sobrecargas que llaman al constructor principal con this(...)
+    public Radio() {
+        this("", "", 0.0, "", 0.0f);
+    }
+
+    public Radio(String marca, String numSerie, double precio) {
+        this(marca, numSerie, precio, "", 0.0f);
+    }
+
+    // Getters y setters
+    public String getBanda() { return this.banda; }
+    public void setBanda(String banda) { this.banda = banda; }
+
+    public float getFrecuencia() { return this.frecuencia; }
+    public void setFrecuencia(float frecuencia) { this.frecuencia = frecuencia; }
+}
+
+package electronicos;
+
+public class Television extends Electronico {
+    private int canal;
+    private String entrada;
+
+    public Television(String marca, String numSerie, double precio, int canal, String entrada) {
+        super(marca, numSerie, precio);
+        this.canal = canal;
+        this.entrada = entrada;
+    }
+
+    public Television() {
+        this("", "", 0.0, 0, "");
+    }
+
+    public Television(String marca, String numSerie, double precio) {
+        this(marca, numSerie, precio, 0, "");
+    }
+
+    public int getCanal() { return this.canal; }
+    public void setCanal(int canal) { this.canal = canal; }
+
+    public String getEntrada() { return this.entrada; }
+    public void setEntrada(String entrada) { this.entrada = entrada; }
+}
+
+package electronicos;
+
+public class Celular extends Electronico {
+    private Long imei;
+    private String numero;
+
+    public Celular(String marca, String numSerie, double precio, Long imei, String numero) {
+        super(marca, numSerie, precio);
+        this.imei = imei;
+        this.numero = numero;
+    }
+
+    public Celular() {
+        this("", "", 0.0, 0L, "");
+    }
+
+    public Celular(String marca, String numSerie, double precio) {
+        this(marca, numSerie, precio, 0L, "");
+    }
+
+    public Long getImei() { return this.imei; }
+    public void setImei(Long imei) { this.imei = imei; }
+
+    public String getNumero() { return this.numero; }
+    public void setNumero(String numero) { this.numero = numero; }
+}
+
+package tiendaDeElectronicos;
+
+import electronicos.*;
+import java.util.Scanner;
+
+public class TiendaDeElectronicos {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Radio
+        System.out.println("=== Captura de Radio ===");
+        System.out.print("Marca: ");
+        String marcaR = sc.nextLine();
+        System.out.print("Número de serie: ");
+        String numSerieR = sc.nextLine();
+        System.out.print("Precio: ");
+        double precioR = sc.nextDouble();
+        sc.nextLine(); // limpiar buffer
+        System.out.print("Banda: ");
+        String banda = sc.nextLine();
+        System.out.print("Frecuencia: ");
+        float frecuencia = sc.nextFloat();
+        sc.nextLine();
+        Radio radio = new Radio(marcaR, numSerieR, precioR, banda, frecuencia);
+
+        // Televisión
+        System.out.println("\n=== Captura de Televisión ===");
+        System.out.print("Marca: ");
+        String marcaT = sc.nextLine();
+        System.out.print("Número de serie: ");
+        String numSerieT = sc.nextLine();
+        System.out.print("Precio: ");
+        double precioT = sc.nextDouble();
+        System.out.print("Canal: ");
+        int canal = sc.nextInt();
+        sc.nextLine();
+        System.out.print("Entrada: ");
+        String entrada = sc.nextLine();
+        Television tv = new Television(marcaT, numSerieT, precioT, canal, entrada);
+
+        // Celular
+        System.out.println("\n=== Captura de Celular ===");
+        System.out.print("Marca: ");
+        String marcaC = sc.nextLine();
+        System.out.print("Número de serie: ");
+        String numSerieC = sc.nextLine();
+        System.out.print("Precio: ");
+        double precioC = sc.nextDouble();
+        System.out.print("IMEI: ");
+        long imei = sc.nextLong();
+        sc.nextLine();
+        System.out.print("Número telefónico: ");
+        String numero = sc.nextLine();
+        Celular celular = new Celular(marcaC, numSerieC, precioC, imei, numero);
+
+        // Mostrar resultados
+        System.out.println("\n=== Datos Capturados ===");
+        System.out.println("\nRadio: " + radio.getMarca() + ", " + radio.getNumSerie() + ", $" + radio.getPrecio()
+                + ", " + radio.getBanda() + ", " + radio.getFrecuencia() + "MHz");
+        System.out.println("Televisión: " + tv.getMarca() + ", " + tv.getNumSerie() + ", $" + tv.getPrecio()
+                + ", Canal " + tv.getCanal() + ", Entrada: " + tv.getEntrada());
+        System.out.println("Celular: " + celular.getMarca() + ", " + celular.getNumSerie() + ", $" + celular.getPrecio()
+                + ", IMEI: " + celular.getImei() + ", Número: " + celular.getNumero());
+
+        sc.close();
+    }
+}
+
